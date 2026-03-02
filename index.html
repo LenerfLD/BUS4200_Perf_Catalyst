@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Performance Catalyst Simulator</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFE600',
+                        gradStart: '#FFF56D',
+                        gradEnd: '#FEEB00',
+                        black: '#000000',
+                        white: '#FFFFFF',
+                        accent: {
+                            blue: '#0094FF',
+                            purple: '#7E2EEF',
+                            pink: '#FF2D7A',
+                            green: '#8DDE00'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'fill-bar': 'fillBar 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fillBar: {
+                            '0%': { width: '0%' },
+                            '100%': { width: 'var(--target-width)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+        }
+        .highlight {
+            background-color: #FFE600;
+            color: #000000;
+            padding: 0 4px;
+            border-radius: 2px;
+            font-weight: 700;
+        }
+        .hide {
+            display: none !important;
+        }
+        
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+    </style>
+</head>
+<body class="font-sans text-black antialiased min-h-screen flex flex-col selection:bg-primary selection:text-black">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-b from-gradStart to-gradEnd pt-12 pb-20 px-6 rounded-b-[2.5rem] shadow-sm relative z-0">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full mb-6 shadow-sm border-2 border-black">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">The Performance Catalyst Simulator</h1>
+            <p class="text-base md:text-lg font-medium opacity-90 max-w-2xl mx-auto leading-relaxed">
+                Your goal: Reach a <span class="bg-white px-2 py-0.5 rounded shadow-sm font-bold">53.6% Performance Boost</span> for your team. Make strategic choices based on leadership research.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 -mt-10 relative z-10 pb-20">
+        
+        <!-- Interactive Form Container -->
+        <div id="simulator-form" class="space-y-8 animate-fade-in">
+            
+            <!-- Step 1: Leadership Style -->
+            <div class="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 border border-gray-100">
+                <div class="mb-6 border-b border-gray-100 pb-4">
+                    <span class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-1 block">Step 1</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-black">Choose Your Style</h2>
+                    <p class="text-gray-600 mt-2 font-medium">Select your primary approach to managing the team.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Democratic -->
+                    <button onclick="selectStyle('democratic')" id="btn-democratic" class="style-btn group text-left bg-white border-2 border-gray-200 hover:border-black p-5 rounded-2xl transition-all relative">
+                        <div class="w-10 h-10 mb-3 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:bg-primary group-hover:border-black transition-colors icon-container">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="#FFE600"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Democratic</h3>
+                        <p class="text-sm text-gray-500 font-medium">Focuses on participation and long-term performance.</p>
+                    </button>
+
+                    <!-- Autocratic -->
+                    <button onclick="selectStyle('autocratic')" id="btn-autocratic" class="style-btn group text-left bg-white border-2 border-gray-200 hover:border-black p-5 rounded-2xl transition-all relative">
+                        <div class="w-10 h-10 mb-3 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:bg-primary group-hover:border-black transition-colors icon-container">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#FFE600"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Autocratic</h3>
+                        <p class="text-sm text-gray-500 font-medium">Focuses on control. Gives short-term boost, risks morale.</p>
+                    </button>
+
+                    <!-- Bureaucratic -->
+                    <button onclick="selectStyle('bureaucratic')" id="btn-bureaucratic" class="style-btn group text-left bg-white border-2 border-gray-200 hover:border-black p-5 rounded-2xl transition-all relative">
+                        <div class="w-10 h-10 mb-3 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:bg-primary group-hover:border-black transition-colors icon-container">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2" fill="#FFE600"/><line x1="12" y1="18" x2="12.01" y2="18"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="8" x2="16" y2="8"/></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Bureaucratic</h3>
+                        <p class="text-sm text-gray-500 font-medium">Focuses on strict rules. Results in stagnant productivity.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Invest Behaviors -->
+            <div class="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 border border-gray-100">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-6 border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-1 block">Step 2</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-black">Invest in Behaviors</h2>
+                        <p class="text-gray-600 mt-2 font-medium">Distribute your training points to build team capability.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 bg-gray-50 px-4 py-3 rounded-xl border border-gray-200 flex items-center gap-3">
+                        <span class="font-bold text-sm uppercase tracking-wide text-gray-500">Points Left:</span>
+                        <span id="points-display" class="bg-primary text-black font-black text-2xl px-3 py-1 rounded-md border-2 border-black shadow-sm">10</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Category: Coaching -->
+                    <div class="flex items-center justify-between p-4 bg-white border-2 border-gray-100 rounded-xl hover:border-gray-300 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#FFE600"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Coaching & Communication</h4>
+                                <p class="text-xs text-gray-500 hidden md:block">Top traits for effective management (Project Oxygen).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="adjustPoints('coaching', -1)" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-xl transition-colors">-</button>
+                            <span id="val-coaching" class="font-black w-4 text-center text-lg">0</span>
+                            <button onclick="adjustPoints('coaching', 1)" class="w-8 h-8 rounded-full bg-black text-white hover:bg-gray-800 flex items-center justify-center font-bold text-xl transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Category: Vision -->
+                    <div class="flex items-center justify-between p-4 bg-white border-2 border-gray-100 rounded-xl hover:border-gray-300 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#FFFFFF"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" fill="#FFE600"/><path d="M2 12h20"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Creating a Clear Vision</h4>
+                                <p class="text-xs text-gray-500 hidden md:block">Aligns the team toward strategic goals.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="adjustPoints('vision', -1)" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-xl transition-colors">-</button>
+                            <span id="val-vision" class="font-black w-4 text-center text-lg">0</span>
+                            <button onclick="adjustPoints('vision', 1)" class="w-8 h-8 rounded-full bg-black text-white hover:bg-gray-800 flex items-center justify-center font-bold text-xl transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Category: Technical -->
+                    <div class="flex items-center justify-between p-4 bg-white border-2 border-gray-100 rounded-xl hover:border-gray-300 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="#FFE600"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Technical Skills</h4>
+                                <p class="text-xs text-gray-500 hidden md:block">Hard skills and subject matter expertise.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="adjustPoints('tech', -1)" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-xl transition-colors">-</button>
+                            <span id="val-tech" class="font-black w-4 text-center text-lg">0</span>
+                            <button onclick="adjustPoints('tech', 1)" class="w-8 h-8 rounded-full bg-black text-white hover:bg-gray-800 flex items-center justify-center font-bold text-xl transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Category: Integrity -->
+                    <div class="flex items-center justify-between p-4 bg-white border-2 border-gray-100 rounded-xl hover:border-gray-300 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#FFE600"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-black">Integrity & Objectivity</h4>
+                                <p class="text-xs text-gray-500 hidden md:block">Core inherent traits for fair leadership.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="adjustPoints('integrity', -1)" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-xl transition-colors">-</button>
+                            <span id="val-integrity" class="font-black w-4 text-center text-lg">0</span>
+                            <button onclick="adjustPoints('integrity', 1)" class="w-8 h-8 rounded-full bg-black text-white hover:bg-gray-800 flex items-center justify-center font-bold text-xl transition-colors">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Area -->
+            <div class="text-center">
+                <p id="error-message" class="text-accent-pink font-bold mb-4 opacity-0 transition-opacity">Please select a style and use all 10 points.</p>
+                <button onclick="calculateResults()" class="bg-primary text-black hover:bg-gradStart border-2 border-black font-extrabold py-5 px-12 text-lg rounded-xl transition-all shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] duration-200 w-full md:w-auto">
+                    Calculate Impact
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 md:p-12 border border-gray-100 text-center hide">
+            
+            <h2 class="text-xl md:text-2xl font-bold mb-2 uppercase tracking-wide text-gray-500">Your Team's Performance Boost</h2>
+            
+            <!-- Chart Area -->
+            <div class="my-10 max-w-2xl mx-auto relative">
+                <!-- Target Marker -->
+                <div class="absolute top-0 bottom-0 left-[53.6%] border-l-2 border-dashed border-gray-400 z-0 flex flex-col justify-start -ml-px">
+                    <span class="text-xs font-bold text-gray-500 -mt-6 whitespace-nowrap -translate-x-1/2">Target: 53.6%</span>
+                </div>
+
+                <div class="h-16 w-full bg-gray-100 rounded-2xl overflow-hidden shadow-inner relative z-10 border border-gray-200">
+                    <div id="result-bar" class="h-full bg-black flex items-center justify-end px-4" style="width: 0%; --target-width: 0%;">
+                        <span id="result-number" class="font-black text-2xl text-white drop-shadow-md">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="feedback-container" class="bg-gray-50 p-6 md:p-8 rounded-2xl mb-10 border border-gray-200 max-w-2xl mx-auto text-left relative overflow-hidden">
+                <div id="feedback-accent" class="absolute left-0 top-0 bottom-0 w-2 bg-primary"></div>
+                <h3 id="result-title" class="text-2xl font-extrabold mb-3 text-black">Result Title</h3>
+                <p id="result-desc" class="text-lg text-gray-700 leading-relaxed font-medium">
+                    Feedback goes here.
+                </p>
+            </div>
+
+            <button onclick="resetSimulator()" class="bg-white text-black hover:bg-gray-50 border-2 border-black font-extrabold py-4 px-10 rounded-xl transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] duration-200">
+                Recalculate Strategy
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // State
+        const MAX_POINTS = 10;
+        let state = {
+            style: null,
+            pointsRemaining: MAX_POINTS,
+            allocations: {
+                coaching: 0,
+                vision: 0,
+                tech: 0,
+                integrity: 0
+            }
+        };
+
+        // DOM Elements
+        const pointsDisplay = document.getElementById('points-display');
+        const errorMsg = document.getElementById('error-message');
+        const formScreen = document.getElementById('simulator-form');
+        const resultsScreen = document.getElementById('results-screen');
+
+        // Styles Logic
+        function selectStyle(selectedStyle) {
+            state.style = selectedStyle;
+            
+            // Reset UI
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                btn.classList.remove('border-black', 'bg-[#FFFAFA]', 'shadow-md', 'scale-[1.02]');
+                btn.classList.add('border-gray-200');
+                btn.querySelector('.icon-container').classList.remove('bg-primary', 'border-black');
+                btn.querySelector('.icon-container').classList.add('bg-gray-50', 'border-gray-200');
+            });
+
+            // Active UI
+            const activeBtn = document.getElementById(`btn-${selectedStyle}`);
+            activeBtn.classList.remove('border-gray-200');
+            activeBtn.classList.add('border-black', 'bg-[#FFFAFA]', 'shadow-md', 'scale-[1.02]');
+            activeBtn.querySelector('.icon-container').classList.remove('bg-gray-50', 'border-gray-200');
+            activeBtn.querySelector('.icon-container').classList.add('bg-primary', 'border-black');
+
+            hideError();
+        }
+
+        // Points Logic
+        function adjustPoints(category, delta) {
+            if (delta > 0 && state.pointsRemaining > 0) {
+                state.allocations[category]++;
+                state.pointsRemaining--;
+            } else if (delta < 0 && state.allocations[category] > 0) {
+                state.allocations[category]--;
+                state.pointsRemaining++;
+            }
+
+            updatePointsUI();
+            hideError();
+        }
+
+        function updatePointsUI() {
+            pointsDisplay.innerText = state.pointsRemaining;
+            
+            // Color warning if points are 0
+            if(state.pointsRemaining === 0) {
+                pointsDisplay.classList.remove('bg-primary');
+                pointsDisplay.classList.add('bg-accent-green', 'text-white');
+            } else {
+                pointsDisplay.classList.add('bg-primary');
+                pointsDisplay.classList.remove('bg-accent-green', 'text-white');
+            }
+
+            for (const key in state.allocations) {
+                document.getElementById(`val-${key}`).innerText = state.allocations[key];
+            }
+        }
+
+        function hideError() {
+            errorMsg.classList.remove('opacity-100');
+            errorMsg.classList.add('opacity-0');
+        }
+
+        function showError(msg) {
+            errorMsg.innerText = msg;
+            errorMsg.classList.remove('opacity-0');
+            errorMsg.classList.add('opacity-100');
+        }
+
+        // Calculation & Logic
+        function calculateResults() {
+            if (!state.style) {
+                showError("Please choose a Leadership Style first.");
+                return;
+            }
+            if (state.pointsRemaining > 0) {
+                showError(`Please allocate your remaining ${state.pointsRemaining} points.`);
+                return;
+            }
+
+            // Determine Outcome based on rules
+            let finalPercentage = 0;
+            let title = "";
+            let description = "";
+            let colorClass = "bg-primary";
+
+            const { coaching, vision, tech, integrity } = state.allocations;
+
+            // Scenario 1: The Ideal Win Condition (Democratic + High Coaching/Vision + Low Tech)
+            if (state.style === 'democratic' && (coaching + vision >= 6) && tech <= 3) {
+                finalPercentage = 53.6;
+                title = "Target Achieved!";
+                description = "<span class='highlight'>Success! You integrated individual interests with the vision to create a synergistic environment.</span> Research (like Google's Project Oxygen) confirms that democratic environments heavily supported by coaching and clear communication drive the highest long-term performance multipliers.";
+                colorClass = "bg-accent-green";
+            }
+            // Scenario 2: Over-indexed on Technical Skills
+            else if (tech >= 4) {
+                finalPercentage = 18.2;
+                title = "Stalled by Micromanagement";
+                description = "<span class='highlight'>Technical skills are ranked last as drivers of effectiveness.</span> While important for individual contributors, leaders who over-index on technical capability often fail to coach, communicate, and inspire—leading to lower overall team performance.";
+                colorClass = "bg-accent-pink";
+            }
+            // Scenario 3: Autocratic Style
+            else if (state.style === 'autocratic') {
+                finalPercentage = 24.5;
+                title = "Short-Term Gains, Long-Term Pain";
+                description = "<span class='highlight'>Autocratic styles are not independent predictors of long-term success.</span> While dictating tasks might yield a brief burst of compliance, it penalizes morale and stops innovation, preventing you from reaching the target multiplier.";
+                colorClass = "bg-accent-pink";
+            }
+            // Scenario 4: Bureaucratic Style
+            else if (state.style === 'bureaucratic') {
+                finalPercentage = 12.8;
+                title = "Stagnant Productivity";
+                description = "By focusing strictly on rules and process (Bureaucratic), your team lacks the agility and motivation to excel. Even with good behaviors, the rigid framework limits your performance boost significantly.";
+                colorClass = "bg-accent-blue";
+            }
+            // Scenario 5: Democratic but poor allocation (e.g., all Integrity, no vision/coaching)
+            else {
+                finalPercentage = 34.5;
+                title = "Good Foundation, Missing the Catalyst";
+                description = "You chose the right style (Democratic), but you didn't invest enough in <span class='highlight'>Coaching and Vision</span>. Without clear communication and alignment, even well-meaning teams will struggle to hit peak performance multipliers.";
+                colorClass = "bg-primary";
+            }
+
+            renderResults(finalPercentage, title, description, colorClass);
+        }
+
+        function renderResults(percentage, title, description, colorClass) {
+            // Hide Form, Show Results
+            formScreen.classList.add('hide');
+            resultsScreen.classList.remove('hide');
+            resultsScreen.classList.add('animate-slide-up');
+
+            // Set Text
+            document.getElementById('result-title').innerText = title;
+            document.getElementById('result-desc').innerHTML = description;
+            
+            // Set Accent Color
+            const accent = document.getElementById('feedback-accent');
+            accent.className = `absolute left-0 top-0 bottom-0 w-2 ${colorClass}`;
+
+            // Animate Bar Chart
+            const bar = document.getElementById('result-bar');
+            const numLabel = document.getElementById('result-number');
+            
+            // Apply styling dynamically based on result
+            bar.className = `h-full flex items-center justify-end px-4 ${colorClass === 'bg-primary' ? 'bg-primary text-black' : colorClass}`;
+            
+            if(colorClass === 'bg-primary' || colorClass === 'bg-accent-green') {
+                numLabel.className = "font-black text-2xl text-black drop-shadow-sm";
+            } else {
+                numLabel.className = "font-black text-2xl text-white drop-shadow-sm";
+            }
+
+            // Trigger CSS Animation via custom property
+            bar.style.setProperty('--target-width', `${percentage}%`);
+            bar.classList.remove('animate-fill-bar');
+            void bar.offsetWidth; // trigger reflow
+            bar.classList.add('animate-fill-bar');
+
+            // Animate Number Counting
+            animateValue(numLabel, 0, percentage, 1500);
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                
+                // Ease out quad
+                const easeProgress = progress * (2 - progress);
+                
+                const currentVal = (easeProgress * (end - start) + start).toFixed(1);
+                obj.innerHTML = currentVal + '%';
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end.toFixed(1) + '%';
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function resetSimulator() {
+            // Reset State
+            state.style = null;
+            state.pointsRemaining = MAX_POINTS;
+            state.allocations = { coaching: 0, vision: 0, tech: 0, integrity: 0 };
+            
+            // Reset UI
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                btn.classList.remove('border-black', 'bg-[#FFFAFA]', 'shadow-md', 'scale-[1.02]');
+                btn.classList.add('border-gray-200');
+                btn.querySelector('.icon-container').classList.remove('bg-primary', 'border-black');
+                btn.querySelector('.icon-container').classList.add('bg-gray-50', 'border-gray-200');
+            });
+            
+            updatePointsUI();
+            hideError();
+
+            // Toggle Screens
+            resultsScreen.classList.add('hide');
+            formScreen.classList.remove('hide');
+            formScreen.classList.add('animate-fade-in');
+        }
+
+    </script>
+</body>
+</html>
